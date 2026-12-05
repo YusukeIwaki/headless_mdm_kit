@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Runtime state (simulator database, WAL files, stored blobs)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/blobs/*
+!data/blobs/.gitkeep
+
+# Logs
+*.log
+
+# Local tooling / OS noise
+.muse/
+.DS_Store

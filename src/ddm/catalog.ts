@@ -1,0 +1,153 @@
+// Declaration/status catalog snapshot. Extracted 2026-12-05 from
+// apple/device-management (release branch) declarative/declarations/**/*.yaml
+// and declarative/status/*.yaml — see docs/ARCHITECTURE.md §15. Payload keys,
+// presence, combinetype, apply kind, iOS introduction version and asset-
+// reference keys (yaml `assettypes:`) are copied from the schemas; regenerate
+// by re-running the extraction, do not hand-invent entries. `ios: "n/a"` means
+// the schema says the declaration is not available on iOS.
+import type { DeclarationCategory } from "../contracts/ddm.ts";
+
+export type ApplyKind = "combined" | "multiple" | "single";
+export interface PayloadKeySpec { required?: true; combine?: string }
+export interface DeclarationTypeSpec {
+  category: DeclarationCategory;
+  apply?: ApplyKind;
+  ios?: string; // introduced version, "n/a", or undefined when schema is silent
+  keys: Record<string, PayloadKeySpec>;
+  /** payload keys whose string (or string[]) value references an asset Identifier */
+  assetKeys: string[];
+  /** schemas with an ANY payload key accept arbitrary keys (management.properties) */
+  anyKeys?: true;
+}
+
+export const DECLARATION_TYPES: Record<string, DeclarationTypeSpec> = {
+  "com.apple.activation.simple": { category: "Activations", ios: "15.0", keys: {"StandardConfigurations": {"required": true}, "Predicate": {}}, assetKeys: [] },
+  "com.apple.asset.credential.acme": { category: "Assets", ios: "17.0", keys: {"Reference": {"required": true}, "Authentication": {}, "Accessible": {}}, assetKeys: [] },
+  "com.apple.asset.credential.certificate": { category: "Assets", ios: "17.0", keys: {"Reference": {"required": true}, "Authentication": {}}, assetKeys: [] },
+  "com.apple.asset.credential.identity": { category: "Assets", ios: "17.0", keys: {"Reference": {"required": true}, "Authentication": {}, "Accessible": {}}, assetKeys: [] },
+  "com.apple.asset.credential.scep": { category: "Assets", ios: "17.0", keys: {"Reference": {"required": true}, "Authentication": {}, "Accessible": {}}, assetKeys: [] },
+  "com.apple.asset.credential.userpassword": { category: "Assets", ios: "15.0", keys: {"Reference": {"required": true}, "Authentication": {}}, assetKeys: [] },
+  "com.apple.asset.data": { category: "Assets", ios: "17.0", keys: {"Reference": {"required": true}, "Authentication": {}}, assetKeys: [] },
+  "com.apple.asset.useridentity": { category: "Assets", ios: "15.0", keys: {"FullName": {}, "EmailAddress": {}}, assetKeys: [] },
+  "com.apple.configuration.accessibility.settings": { category: "Configurations", apply: "combined", ios: "27.0", keys: {"Vision": {}}, assetKeys: [] },
+  "com.apple.configuration.account.caldav": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "HostName": {"required": true}, "Port": {}, "Path": {}, "AuthenticationCredentialsAssetReference": {}}, assetKeys: ["AuthenticationCredentialsAssetReference"] },
+  "com.apple.configuration.account.carddav": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "HostName": {"required": true}, "Port": {}, "Path": {}, "AuthenticationCredentialsAssetReference": {}}, assetKeys: ["AuthenticationCredentialsAssetReference"] },
+  "com.apple.configuration.account.exchange": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "EnabledProtocolTypes": {"required": true}, "UserIdentityAssetReference": {}, "HostName": {}, "Port": {}, "Path": {}, "ExternalHostName": {}, "ExternalPort": {}, "External Path": {}, "OAuth": {}, "AuthenticationCredentialsAssetReference": {}, "AuthenticationIdentityAssetReference": {}, "SMIME": {}, "MailServiceActive": {}, "LockMailService": {}, "ContactsServiceActive": {}, "LockContactsService": {}, "CalendarServiceActive": {}, "LockCalendarService": {}, "RemindersServiceActive": {}, "LockRemindersService": {}, "NotesServiceActive": {}, "LockNotesService": {}}, assetKeys: ["UserIdentityAssetReference", "AuthenticationCredentialsAssetReference", "AuthenticationIdentityAssetReference"] },
+  "com.apple.configuration.account.google": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "UserIdentityAssetReference": {"required": true}}, assetKeys: ["UserIdentityAssetReference"] },
+  "com.apple.configuration.account.ldap": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "HostName": {"required": true}, "Port": {}, "AuthenticationCredentialsAssetReference": {}, "SearchSettings": {}}, assetKeys: ["AuthenticationCredentialsAssetReference"] },
+  "com.apple.configuration.account.mail": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "UserIdentityAssetReference": {}, "IncomingServer": {"required": true}, "OutgoingServer": {"required": true}, "SMIME": {}}, assetKeys: ["UserIdentityAssetReference"] },
+  "com.apple.configuration.account.settings": { category: "Configurations", apply: "combined", ios: "n/a", keys: {"Exchange": {}}, assetKeys: [] },
+  "com.apple.configuration.account.subscribed-calendar": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"VisibleName": {}, "CalendarURL": {"required": true}, "AuthenticationCredentialsAssetReference": {}}, assetKeys: ["AuthenticationCredentialsAssetReference"] },
+  "com.apple.configuration.app.managed": { category: "Configurations", apply: "multiple", ios: "17.2", keys: {"AppStoreID": {}, "BundleID": {}, "ManifestURL": {}, "AppComposedIdentifier": {}, "iOSApp": {}, "InstallBehavior": {}, "UpdateBehavior": {}, "IncludeInBackup": {}, "Attributes": {}, "AppConfig": {}, "ExtensionConfigs": {}, "LegacyAppConfigAssetReference": {}}, assetKeys: ["LegacyAppConfigAssetReference"] },
+  "com.apple.configuration.app.settings": { category: "Configurations", apply: "combined", ios: "27.0", keys: {"Allowed": {}, "Privacy": {}}, assetKeys: [] },
+  "com.apple.configuration.audio-accessory.settings": { category: "Configurations", apply: "combined", ios: "26.0", keys: {"TemporaryPairing": {}}, assetKeys: [] },
+  "com.apple.configuration.content-cache.settings": { category: "Configurations", apply: "single", ios: "n/a", keys: {"AllowCacheDelete": {}, "AllowPersonalCaching": {}, "AllowSharedCaching": {}, "AutoActivation": {}, "AutoEnableTetheredCaching": {}, "CacheLimit": {}, "DataPath": {}, "DenyActivation": {}, "DenyTetheredCaching": {}, "DeclarativeStatusInterval": {}, "DisplayAlerts": {}, "KeepAwake": {}, "ListenRanges": {}, "ListenRangesOnly": {}, "ListenWithPeersAndParents": {}, "LocalSubnetsOnly": {}, "LogClientIdentity": {}, "Parents": {}, "ParentSelectionPolicy": {}, "PeerFilterRanges": {}, "PeerListenRanges": {}, "PeerLocalSubnetsOnly": {}, "PersonalCacheLimit": {}, "Port": {}, "PublicRanges": {}, "ManagementStatusTarget": {}, "ManagementSecurityConfig": {}, "ManagementReportingInterval": {}, "ManagementStatusCertificateReference": {}}, assetKeys: ["ManagementStatusCertificateReference"] },
+  "com.apple.configuration.diskmanagement.settings": { category: "Configurations", apply: "combined", ios: "n/a", keys: {"Restrictions": {}}, assetKeys: [] },
+  "com.apple.configuration.extensible-sso": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"ExtensionComposedIdentifier": {"required": true}, "Type": {"required": true}, "Realm": {}, "ExtensionData": {}, "URLs": {}, "Hosts": {}, "DeniedBundleIdentifiers": {}, "ScreenLockedBehavior": {}, "PlatformSSO": {}}, assetKeys: [] },
+  "com.apple.configuration.external-intelligence.settings": { category: "Configurations", apply: "combined", ios: "26.4", keys: {"Enabled": {"combine": "boolean-and"}, "AllowSignIn": {"combine": "boolean-and"}, "AllowedWorkspaceIDs": {"combine": "set-intersection"}}, assetKeys: [] },
+  "com.apple.configuration.intelligence.settings": { category: "Configurations", apply: "combined", ios: "26.4", keys: {"AllowAppleIntelligenceReport": {"combine": "boolean-and"}, "AllowGenmoji": {"combine": "boolean-and"}, "AllowImagePlayground": {"combine": "boolean-and"}, "AllowImageWand": {"combine": "boolean-and"}, "AllowPersonalizedHandwritingResults": {"combine": "boolean-and"}, "AllowVisualIntelligence": {"combine": "boolean-and"}, "AllowVisualIntelligenceSummary": {"combine": "boolean-and"}, "AllowWritingTools": {"combine": "boolean-and"}, "Apps": {}, "ForceOnDeviceOnlyDictation": {"combine": "boolean-or"}, "ForceOnDeviceOnlyTranslation": {"combine": "boolean-or"}}, assetKeys: [] },
+  "com.apple.configuration.keyboard.settings": { category: "Configurations", apply: "combined", ios: "26.4", keys: {"AllowAutoCorrection": {"combine": "boolean-and"}, "AllowDefinitionLookup": {"combine": "boolean-and"}, "AllowDictation": {"combine": "boolean-and"}, "AllowMathKeyboardSuggestions": {"combine": "boolean-and"}, "AllowPredictiveText": {"combine": "boolean-and"}, "AllowSlideToType": {"combine": "boolean-and"}, "AllowSpellCheck": {"combine": "boolean-and"}, "AllowTextReplacement": {"combine": "boolean-and"}}, assetKeys: [] },
+  "com.apple.configuration.legacy": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"ProfileURL": {}, "ProfileAssetReference": {}}, assetKeys: ["ProfileAssetReference"] },
+  "com.apple.configuration.legacy.interactive": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"ProfileURL": {}, "ProfileAssetReference": {}, "VisibleName": {"required": true}}, assetKeys: ["ProfileAssetReference"] },
+  "com.apple.configuration.management.status-subscriptions": { category: "Configurations", apply: "combined", ios: "15.0", keys: {"StatusItems": {"required": true, "combine": "set-union"}}, assetKeys: [] },
+  "com.apple.configuration.management.test": { category: "Configurations", apply: "multiple", ios: "15.0", keys: {"Echo": {"required": true}, "EchoDataAssetReference": {}, "ReturnStatus": {}}, assetKeys: ["EchoDataAssetReference"] },
+  "com.apple.configuration.math.settings": { category: "Configurations", apply: "combined", ios: "18.0", keys: {"Calculator": {}, "SystemBehavior": {}}, assetKeys: [] },
+  "com.apple.configuration.migration-assistant.settings": { category: "Configurations", apply: "combined", ios: "n/a", keys: {"ShouldDoManagedMigration": {"required": true, "combine": "boolean-or"}, "ExcludedAccounts": {"combine": "set-union"}, "ExcludedPaths": {"combine": "set-union"}, "RequiredPaths": {"combine": "set-union"}, "ShouldMigrateSecurityPrivacySettings": {"required": true, "combine": "boolean-or"}}, assetKeys: [] },
+  "com.apple.configuration.network.dns-proxy": { category: "Configurations", apply: "single", ios: "27.0", keys: {"VisibleName": {"required": true}, "AppBundleIdentifier": {"required": true}, "ProviderComposedIdentifier": {}, "ProviderConfiguration": {}, "DNSProxyUUID": {}}, assetKeys: [] },
+  "com.apple.configuration.network.dns-settings": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "DNSSettings": {"required": true}, "OnDemandRules": {}, "ProhibitDisablement": {}}, assetKeys: [] },
+  "com.apple.configuration.network.relay": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "Relays": {"required": true}, "MatchDomains": {}, "ExcludedDomains": {}, "MatchFQDNs": {}, "ExcludedFQDNs": {}, "RelayUUID": {}, "UIToggleEnabled": {}, "AllowDNSFailover": {}}, assetKeys: [] },
+  "com.apple.configuration.network.vpn.always-on": { category: "Configurations", apply: "single", ios: "27.0", keys: {"VisibleName": {"required": true}, "UIToggleEnabled": {}, "TunnelConfigurations": {"required": true}, "ServiceExceptions": {}, "ApplicationExceptions": {}, "AllowCaptiveWebSheet": {}, "AllowAllCaptiveNetworkPlugins": {}, "AllowedCaptiveNetworkPlugins": {}}, assetKeys: [] },
+  "com.apple.configuration.network.vpn.ikev2": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "HostName": {"required": true}, "LocalIdentifier": {"required": true}, "RemoteIdentifier": {"required": true}, "Authentication": {"required": true}, "NetworkRouting": {}, "Idle": {}, "OnDemand": {}, "UseConfigurationAttributeInternalIPSubnet": {}, "DisableMOBIKE": {}, "DisableRedirect": {}, "EnablePFS": {}, "EnableCertificateRevocationCheck": {}, "EnableFallback": {}, "MTU": {}, "EnforceStrictAlgorithmSelection": {}, "PostQuantumKeyExchange": {}, "IKESecurityAssociationParameters": {}, "ChildSecurityAssociationParameters": {}, "DNS": {}, "Proxies": {}}, assetKeys: [] },
+  "com.apple.configuration.network.vpn.ipsec": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "HostName": {"required": true}, "Authentication": {"required": true}, "Idle": {}, "OnDemand": {}, "DNS": {}, "Proxies": {}}, assetKeys: [] },
+  "com.apple.configuration.network.vpn.vpn-plugin": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "HostName": {"required": true}, "SubType": {"required": true}, "VendorConfig": {}, "Authentication": {"required": true}, "Provider": {}, "NetworkRouting": {}, "Idle": {}, "OnDemand": {}, "DNS": {}, "Proxies": {}}, assetKeys: [] },
+  "com.apple.configuration.package": { category: "Configurations", apply: "multiple", ios: "n/a", keys: {"ManifestURL": {"required": true}, "InstallBehavior": {}, "UninstallBehavior": {}}, assetKeys: [] },
+  "com.apple.configuration.passcode.settings": { category: "Configurations", apply: "combined", ios: "15.0", keys: {"RequirePasscode": {"combine": "boolean-or"}, "RequireAlphanumericPasscode": {"combine": "boolean-or"}, "RequireComplexPasscode": {"combine": "boolean-or"}, "MinimumLength": {"combine": "number-max"}, "MinimumComplexCharacters": {"combine": "number-max"}, "MaximumFailedAttempts": {"combine": "number-min"}, "FailedAttemptsResetInMinutes": {"combine": "number-min"}, "MaximumGracePeriodInMinutes": {"combine": "number-min"}, "MaximumInactivityInMinutes": {"combine": "number-min"}, "MaximumPasscodeAgeInDays": {"combine": "number-min"}, "PasscodeReuseLimit": {"combine": "number-min"}, "ChangeAtNextAuth": {"combine": "boolean-or"}, "CustomRegex": {}}, assetKeys: [] },
+  "com.apple.configuration.safari.bookmarks": { category: "Configurations", apply: "combined", ios: "26.0", keys: {"ManagedBookmarks": {}}, assetKeys: [] },
+  "com.apple.configuration.safari.extensions.settings": { category: "Configurations", apply: "combined", ios: "18.0", keys: {"ManagedExtensions": {}}, assetKeys: [] },
+  "com.apple.configuration.safari.settings": { category: "Configurations", apply: "combined", ios: "26.0", keys: {"AcceptCookies": {"combine": "enum-first"}, "AllowDisablingFraudWarning": {"combine": "boolean-and"}, "AllowHistoryClearing": {"combine": "boolean-and"}, "AllowJavaScript": {"combine": "boolean-and"}, "AllowPrivateBrowsing": {"combine": "boolean-and"}, "AllowPopups": {"combine": "boolean-and"}, "AllowSummary": {"combine": "boolean-and"}, "NewTabStartPage": {}, "Privacy": {}}, assetKeys: [] },
+  "com.apple.configuration.screensharing.connection": { category: "Configurations", apply: "multiple", ios: "n/a", keys: {"ConnectionUUID": {"required": true}, "DisplayName": {"required": true}, "HostName": {"required": true}, "Port": {}, "DisplayConfiguration": {"required": true}, "AuthenticationCredentialsAssetReference": {}}, assetKeys: ["AuthenticationCredentialsAssetReference"] },
+  "com.apple.configuration.screensharing.connection.group": { category: "Configurations", apply: "multiple", ios: "n/a", keys: {"ConnectionGroupUUID": {"required": true}, "GroupName": {"required": true}, "Members": {"required": true}}, assetKeys: [] },
+  "com.apple.configuration.screensharing.host.settings": { category: "Configurations", apply: "single", ios: "n/a", keys: {"MaximumVirtualDisplays": {}, "PortBase": {}, "PreventCopyFilesFromHost": {}, "PreventCopyFilesToHost": {}, "PreventHighPerformanceConnections": {}}, assetKeys: [] },
+  "com.apple.configuration.security.certificate": { category: "Configurations", apply: "multiple", ios: "17.0", keys: {"CredentialAssetReference": {"required": true}}, assetKeys: ["CredentialAssetReference"] },
+  "com.apple.configuration.security.identity": { category: "Configurations", apply: "multiple", ios: "17.0", keys: {"CredentialAssetReference": {"required": true}, "AllowAllAppsAccess": {}, "KeyIsExtractable": {}}, assetKeys: ["CredentialAssetReference"] },
+  "com.apple.configuration.security.passkey.attestation": { category: "Configurations", apply: "multiple", ios: "17.0", keys: {"AttestationIdentityAssetReference": {"required": true}, "AttestationIdentityKeyIsExtractable": {}, "RelyingParties": {"required": true}}, assetKeys: ["AttestationIdentityAssetReference"] },
+  "com.apple.configuration.services.background-tasks": { category: "Configurations", apply: "multiple", ios: "n/a", keys: {"TaskType": {"required": true}, "TaskDescription": {}, "ExecutableAssetReference": {}, "LaunchdConfigurations": {}}, assetKeys: ["ExecutableAssetReference"] },
+  "com.apple.configuration.services.configuration-files": { category: "Configurations", apply: "multiple", ios: "n/a", keys: {"ServiceType": {"required": true}, "DataAssetReference": {"required": true}}, assetKeys: ["DataAssetReference"] },
+  "com.apple.configuration.siri.settings": { category: "Configurations", apply: "combined", ios: "26.4", keys: {"Enabled": {"combine": "boolean-and"}, "AllowSiriAI": {"combine": "boolean-and"}, "AllowUserGeneratedContent": {"combine": "boolean-and"}, "AllowWhileLocked": {"combine": "boolean-and"}, "ForceProfanityFilter": {"combine": "boolean-or"}, "ForceReduceSensitiveContent": {"combine": "boolean-or"}}, assetKeys: [] },
+  "com.apple.configuration.softwareupdate.enforcement.specific": { category: "Configurations", apply: "multiple", ios: "17.0", keys: {"TargetOSVersion": {"required": true}, "TargetBuildVersion": {}, "TargetLocalDateTime": {"required": true}, "DetailsURL": {}}, assetKeys: [] },
+  "com.apple.configuration.softwareupdate.settings": { category: "Configurations", apply: "combined", ios: "18.0", keys: {"Notifications": {"combine": "boolean-and"}, "Deferrals": {}, "RecommendedCadence": {"combine": "enum-last"}, "AutomaticActions": {}, "RapidSecurityResponse": {}, "AllowStandardUserOSUpdates": {"combine": "boolean-and"}, "Beta": {}}, assetKeys: [] },
+  "com.apple.configuration.watch.enrollment": { category: "Configurations", apply: "single", ios: "17.0", keys: {"EnrollmentProfileURL": {"required": true}, "AnchorCertificateAssetReferences": {}}, assetKeys: ["AnchorCertificateAssetReferences"] },
+  "com.apple.configuration.webcontent-filter.plugin": { category: "Configurations", apply: "multiple", ios: "27.0", keys: {"VisibleName": {"required": true}, "PluginBundleID": {"required": true}, "ContentFilterUUID": {}, "ServerAddress": {}, "Organization": {}, "VendorConfig": {}, "Authentication": {}, "Filter": {}}, assetKeys: [] },
+  "com.apple.management.organization-info": { category: "Management", ios: "15.0", keys: {"Name": {"required": true}, "Email": {}, "URL": {}, "Proof": {}}, assetKeys: [] },
+  "com.apple.management.properties": { category: "Management", ios: "16.0", anyKeys: true, keys: {}, assetKeys: [] },
+  "com.apple.management.server-capabilities": { category: "Management", ios: "15.0", keys: {"Version": {"required": true}, "SupportedFeatures": {"required": true}}, assetKeys: [] },
+};
+
+// All status item names in declarative/status/*.yaml (statusreason excluded: it is
+// the reason shape, not an item). Providers live in status.ts; items without a
+// provider are reported via StatusReport.Errors when subscribed.
+export const KNOWN_STATUS_ITEMS: string[] = [
+  "account.list.caldav",
+  "account.list.carddav",
+  "account.list.exchange",
+  "account.list.google",
+  "account.list.ldap",
+  "account.list.mail.incoming",
+  "account.list.mail.outgoing",
+  "account.list.subscribed-calendar",
+  "app.managed.list",
+  "content-cache.info",
+  "content-cache.parents",
+  "content-cache.peers",
+  "content-cache.status",
+  "device.identifier.serial-number",
+  "device.identifier.udid",
+  "device.model.family",
+  "device.model.identifier",
+  "device.model.marketing-name",
+  "device.model.number",
+  "device.operating-system.build-version",
+  "device.operating-system.family",
+  "device.operating-system.marketing-name",
+  "device.operating-system.supplemental.build-version",
+  "device.operating-system.supplemental.extra-version",
+  "device.operating-system.version",
+  "device.power.battery-health",
+  "device.system.health",
+  "diskmanagement.filevault.enabled",
+  "enhanced-logging.applecare-token",
+  "enhanced-logging.noninteractive-eligibility",
+  "enhanced-logging.status",
+  "enhanced-logging.timestamp",
+  "management.client-capabilities",
+  "management.declarations",
+  "mdm.app",
+  "mdm.enrollment-type",
+  "mdm.is-awaiting-configuration",
+  "mdm.is-return-to-service",
+  "mdm.is-shared-ipad",
+  "mdm.push-magic",
+  "mdm.push-token",
+  "migration-assistant.report",
+  "migration-assistant.state",
+  "package.list",
+  "passcode.is-compliant",
+  "passcode.is-present",
+  "screensharing.connection.group.unresolved-connection",
+  "security.certificate.list",
+  "security.lockdown-mode",
+  "services.background-task",
+  "softwareupdate.beta-enrollment",
+  "softwareupdate.device-id",
+  "softwareupdate.failure-reason",
+  "softwareupdate.install-reason",
+  "softwareupdate.install-state",
+  "softwareupdate.pending-version",
+  "test.array-value",
+  "test.boolean-value",
+  "test.dictionary-value",
+  "test.error-value",
+  "test.integer-value",
+  "test.real-value",
+  "test.string-value",
+];

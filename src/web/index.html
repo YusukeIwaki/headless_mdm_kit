@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDM Device Simulator — Device Farm Console</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <h1>MDM Device Simulator</h1>
+  <div class="toolbar">
+    <label>台数 <input id="createCount" type="number" value="3" min="1" max="100"></label>
+    <button id="createBtn">デバイス生成</button>
+    <button id="demoBtn">デモ: 生成+スタブ登録+DDM同期</button>
+    <button id="refreshBtn">更新</button>
+    <span id="status"></span>
+  </div>
+  <div class="toolbar bulk">
+    <span>選択中/一括:</span>
+    <button data-bulk="enroll-stub">スタブへ登録</button>
+    <button data-bulk="wake">今すぐ接続 (Wake)</button>
+    <button data-bulk="device-information">DeviceInformation送信</button>
+    <button data-bulk="device-lock">DeviceLock送信</button>
+    <button data-bulk="ddm">DeclarativeManagement送信</button>
+    <button data-bulk="lock">ローカルロック</button>
+    <button data-bulk="unlock">アンロック</button>
+    <button data-bulk="delete">削除</button>
+    <label><input type="checkbox" id="selectAll"> 全選択</label>
+  </div>
+</header>
+<main>
+  <section id="farm"></section>
+  <aside id="detail"><p class="hint">デバイスを選ぶと詳細・配布設定・イベントを表示します。</p></aside>
+</main>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "headless-mdm-kit-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "iOS MDM device simulator on Bun (single process): N simulated devices, pseudo-APNs, DDM, device-farm web console, built-in stub MDM as test/demo harness",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/main.ts",
+    "dev": "bun --watch run src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bplist-creator": "^0.5.0",
+    "bplist-parser": "^0.7.0",
+    "plist": "^5.1.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  }
+}
